@@ -1,20 +1,43 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const mongoose = require('mongoose');
-const authRoutes = require('./routes/auth');
+const express = require("express");
+const mongoose = require("mongoose");
+const passport = require("passport");
+const session = require("express-session");
+require("dotenv").config();
+//require("./config/passport"); // Import Passport config
 
 const app = express();
+const cor = require("cors");
 app.use(express.json());
-app.use(cors());
-app.use('/api/auth', authRoutes);
+app.use(cor({
+    origin: "http://localhost:3000",
+    methods: "GET,POST",
+    credentials: true
+  }));
+app.use("/api/news", require("./routes/news"));
+
+
+// Session Middleware
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: true,
+  })
+);
+
+// Initialize Passport
+app.use(passport.initialize());
+app.use(passport.session());
+
+// MongoDB Connection
+mongoose
+  .connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+  .then(() => console.log("MongoDB Connected"))
+  .catch((err) => console.log(err));
+
+// Routes
+app.use("/api/auth", require("./routes/auth"));
+app.use("/api/auth", require("./routes/googleAuth"));
 
 const PORT = process.env.PORT || 5000;
-
-// Test Route
-app.get('/', (req, res) => {
-  res.send('News Aggregator API is running...');
-});
-
-// Start the server
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
