@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const passport = require("passport");
 const session = require("express-session");
 require("dotenv").config();
+console.log('MongoDB URI:', process.env.MONGO_URI);
 //require("./config/passport"); // Import Passport config
 
 const app = express();
@@ -22,6 +23,7 @@ app.use(
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: true,
+    cookie: { secure: false }, // In production, set secure to true
   })
 );
 
