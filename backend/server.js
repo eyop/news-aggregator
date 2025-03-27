@@ -4,7 +4,7 @@ const passport = require("passport");
 const session = require("express-session");
 require("dotenv").config();
 console.log('MongoDB URI:', process.env.MONGO_URI);
-//require("./config/passport"); // Import Passport config
+require("./config/passport"); // Import Passport config
 
 const app = express();
 const cor = require("cors");
