@@ -4,8 +4,8 @@ require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 const express = require("express");
 const mongoose = require("mongoose");
 const passport = require("passport");
-console.log('MongoDB URI:', process.env.MONGO_URI);
-//require("./config/passport"); // Import Passport config
+//console.log('MongoDB URI:', process.env.MONGO_URI);
+require("./config/passport"); // Import Passport config
 
 const app = express();
 const cor = require("cors");
@@ -20,7 +20,7 @@ app.use("/api/news", require("./routes/news"));
 
 // Session Middleware
 const session = require("express-session");
-console.log('MongoDB URI:',  process.env);
+
 app.use(
   session({
     secret: process.env.SESSION_SECRET,
@@ -44,6 +44,8 @@ mongoose
 // Routes
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/auth", require("./routes/googleAuth"));
+const newsRoutes = require('./routes/news');
+
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
