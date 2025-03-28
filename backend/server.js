@@ -1,23 +1,26 @@
+const path = require('path');
+
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 const express = require("express");
 const mongoose = require("mongoose");
 const passport = require("passport");
-const session = require("express-session");
-require("dotenv").config();
 console.log('MongoDB URI:', process.env.MONGO_URI);
-require("./config/passport"); // Import Passport config
+//require("./config/passport"); // Import Passport config
 
 const app = express();
 const cor = require("cors");
 app.use(express.json());
 app.use(cor({
-    origin: "http://localhost:3000",
-    methods: "GET,POST",
-    credentials: true
-  }));
+  origin: "http://localhost:3000",
+  methods: "GET,POST",
+  credentials: true
+}));
 app.use("/api/news", require("./routes/news"));
 
 
 // Session Middleware
+const session = require("express-session");
+console.log('MongoDB URI:',  process.env);
 app.use(
   session({
     secret: process.env.SESSION_SECRET,
@@ -32,6 +35,7 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 // MongoDB Connection
+
 mongoose
   .connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
   .then(() => console.log("MongoDB Connected"))
