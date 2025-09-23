@@ -8,6 +8,8 @@ const Navbar = () => {
         <div>
           <Link to="/login" className="px-4">Login</Link>
           <Link to="/signup" className="px-4">Sign Up</Link>
+          <Link to="/dashboard" className="px-4">Dashboard</Link>
+          <Link to="/preferences" className="px-4">Preferences</Link>
         </div>
       </div>
     </nav>
