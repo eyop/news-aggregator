@@ -3,14 +3,17 @@ import { fetchNews } from "../services/newsService";
 import NewsCard from "../components/NewsCard";
 import InfiniteScroll from "react-infinite-scroll-component";
 
+const trendingTopics = ["Technology", "Business", "Sports", "Health", "Science", "Entertainment"];
+
 const Home = () => {
   const [news, setNews] = useState([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
+  const [selectedTopic, setSelectedTopic] = useState("");
 
   useEffect(() => {
     const loadNews = async () => {
-      const articles = await fetchNews(page);
+      const articles = await fetchNews(page, selectedTopic);
       if (articles.length === 0) {
         setHasMore(false);
       } else {
@@ -18,10 +21,17 @@ const Home = () => {
       }
     };
     loadNews();
-  }, [page]);
+  }, [page, selectedTopic]);
 
   const fetchMoreData = () => {
     setPage((prevPage) => prevPage + 1);
+  };
+
+  const handleTopicChange = (topic) => {
+    setSelectedTopic(topic);
+    setNews([]);
+    setPage(1);
+    setHasMore(true);
   };
 
   return (
@@ -31,6 +41,18 @@ const Home = () => {
         <p className="text-lg text-gray-600 mt-2">
           Stay informed with the latest updates and in-depth analysis.
         </p>
+        <div className="flex flex-wrap justify-center gap-2 mt-4">
+          {trendingTopics.map((topic) => (
+            <button
+              key={topic}
+              className={`px-4 py-2 rounded-full border ${selectedTopic === topic ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-800"}`}
+              onClick={() => handleTopicChange(topic)}
+              aria-label={`Filter by ${topic}`}
+            >
+              {topic}
+            </button>
+          ))}
+        </div>
       </header>
 
       <InfiniteScroll
