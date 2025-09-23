@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const SignUp = () => {
   const [name, setName]         = useState("");
@@ -19,7 +21,7 @@ const SignUp = () => {
         password,
       });
       // Show success message or auto-redirect to login page
-      alert(res.data.msg);
+      toast.success(res.data.msg);
       navigate("/login");
     } catch (err) {
       setError(err.response?.data?.msg || "Error occurred during sign up");
@@ -63,6 +65,7 @@ const SignUp = () => {
           Sign Up
         </button>
       </form>
+      <ToastContainer position="top-center" />
     </div>
   );
 };
