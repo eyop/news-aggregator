@@ -5,14 +5,24 @@ body {
   margin: 0;
   padding: 0;
 }
+body.dark {
+  background: #18181b;
+  color: #e5e7eb;
+}
 
 h1, h2 {
   font-family: 'Merriweather', serif; /* A classic, readable serif for headlines */
+}
+h1.dark, h2.dark {
+  color: #fbbf24;
 }
 
 h3 {
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
+}
+h3.dark {
+  color: #fbbf24;
 }
 
 button {
@@ -24,6 +34,10 @@ button {
   transition: background-color 0.3s;
   border: none;
 }
+button.dark {
+  background: #fbbf24;
+  color: #18181b;
+}
 
 button:hover {
   background: #1558b0;
@@ -32,6 +46,9 @@ button:hover {
 .container {
   max-width: 1200px;
   margin: 0 auto;
+}
+.container.dark {
+  background: #27272a;
 }
 
 a {
