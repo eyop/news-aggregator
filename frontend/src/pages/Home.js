@@ -42,7 +42,7 @@ const Home = () => {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {news.map((article, index) => (
-            <NewsCard key={index} article={article} />
+            <NewsCard key={index} article={article} summary={article.summary} />
           ))}
         </div>
       </InfiniteScroll>
