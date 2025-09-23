@@ -23,11 +23,14 @@ async function summarizeArticle(text) {
 router.get("/", async (req, res) => {
   const page = req.query.page || 1;
   const pageSize = 20;
+  const category = req.query.category || "";
 
   try {
-    const response = await axios.get(
-      `https://newsapi.org/v2/top-headlines?country=us&page=${page}&pageSize=${pageSize}&apiKey=${process.env.NEWS_API_KEY}`
-    );
+    let apiUrl = `https://newsapi.org/v2/top-headlines?country=us&page=${page}&pageSize=${pageSize}&apiKey=${process.env.NEWS_API_KEY}`;
+    if (category) {
+      apiUrl += `&category=${encodeURIComponent(category)}`;
+    }
+    const response = await axios.get(apiUrl);
     const articles = await Promise.all(response.data.articles.map(async (article) => {
       const summary = await summarizeArticle(article.description || article.content || article.title);
       return { ...article, summary };
