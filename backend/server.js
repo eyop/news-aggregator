@@ -45,7 +45,22 @@ mongoose
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/auth", require("./routes/googleAuth"));
 const newsRoutes = require('./routes/news');
+app.use("/api/preferences", require("./routes/preferences"));
 
+// User profile/dashboard route
+app.get("/api/profile", (req, res) => {
+  if (!req.user) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  res.json({
+    user: {
+      name: req.user.name,
+      email: req.user.email,
+      avatar: req.user.avatar,
+      preferences: req.user.preferences || []
+    }
+  });
+});
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
