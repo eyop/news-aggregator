@@ -194,7 +194,3 @@ volumes:
 - If feeds aren't fetching: check scheduler config and connectivity to RSS sources
 - If DB errors: verify MONGODB_URI/DATABASE_URL and that the DB is running
 - If external API returns 401/403: verify API key and usage limits
-
-## Credits
-- Built with Node.js and useful libraries (rss-parser, axios, express, mongoose/pg)
-- Inspired by common news aggregation patterns
