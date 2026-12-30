@@ -1,21 +1,26 @@
 const express = require("express");
 const axios = require("axios");
-require("dotenv").config();
 
 const router = express.Router();
+const PAGE_SIZE = 20;
 
 router.get("/", async (req, res) => {
-  const page = req.query.page || 1; // Accept page query parameter
-  const pageSize = 20; // Number of articles per page
+  const page = Number(req.query.page ?? 1);
+  if (!Number.isInteger(page) || page < 1 || page > 100) {
+    return res.status(400).json({ error: "Invalid page" });
+  }
 
   try {
-    const response = await axios.get(
-      `https://newsapi.org/v2/top-headlines?country=us&page=${page}&pageSize=${pageSize}&apiKey=${process.env.NEWS_API_KEY}`
-    );
+    const response = await axios.get("https://newsapi.org/v2/top-headlines", {
+      params: { country: "us", page, pageSize: PAGE_SIZE },
+      headers: { "X-Api-Key": process.env.NEWS_API_KEY }, // keeps the key out of URLs
+      timeout: 10000,
+    });
     res.json(response.data.articles);
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: "Failed to fetch news" });
+    // Don't log the whole error object: it contains the request headers and API key
+    console.error("NewsAPI request failed:", error.response?.status, error.message);
+    res.status(502).json({ error: "Failed to fetch news" });
   }
 });
 

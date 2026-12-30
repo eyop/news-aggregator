@@ -2,6 +2,7 @@ const express = require("express");
 const passport = require("passport");
 
 const router = express.Router();
+const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
 
 // Google Login Route
 router.get("/google", passport.authenticate("google", { scope: ["profile", "email"] }));
@@ -9,16 +10,17 @@ router.get("/google", passport.authenticate("google", { scope: ["profile", "emai
 // Google OAuth Callback
 router.get(
   "/google/callback",
-  passport.authenticate("google", { failureRedirect: "/login" }),
+  passport.authenticate("google", { failureRedirect: `${clientUrl}/login` }),
   (req, res) => {
-    res.redirect("http://localhost:3000/dashboard"); // Redirect to frontend
+    res.redirect(clientUrl);
   }
 );
 
 // Logout
-router.get("/logout", (req, res) => {
-  req.logout(() => {
-    res.redirect("http://localhost:3000/");
+router.get("/logout", (req, res, next) => {
+  req.logout((err) => {
+    if (err) return next(err);
+    res.redirect(clientUrl);
   });
 });
 

@@ -9,6 +9,7 @@ passport.use(
       clientID: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
       callbackURL: "/api/auth/google/callback",
+      state: true,
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
@@ -18,8 +19,8 @@ passport.use(
           user = new User({
             googleId: profile.id,
             name: profile.displayName,
-            email: profile.emails[0].value,
-            avatar: profile.photos[0].value,
+            email: profile.emails?.[0]?.value,
+            avatar: profile.photos?.[0]?.value,
           });
           await user.save();
         }
@@ -37,6 +38,9 @@ passport.serializeUser((user, done) => {
 });
 
 passport.deserializeUser(async (id, done) => {
-  const user = await User.findById(id);
-  done(null, user);
+  try {
+    done(null, await User.findById(id));
+  } catch (error) {
+    done(error);
+  }
 });

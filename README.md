@@ -1,5 +1,14 @@
 # news-aggregator
 
+## Running this project
+Requires Node.js 22.12+ and MongoDB.
+
+1. Copy `.env.example` to `.env` in the repo root and fill it in.
+2. Backend: `cd backend && npm ci && npm run dev`
+3. Frontend: `cd frontend && npm ci && npm start` (tests: `npm test`)
+
+The notes below are the original template and may not match the code.
+
 A lightweight news aggregation service that collects articles from RSS feeds and/or external news APIs, normalizes and stores them, and exposes a REST API (and optional UI) for browsing, searching and filtering aggregated news.
 
 (Template README — fill the placeholders marked TODO to match your project specifics.)
