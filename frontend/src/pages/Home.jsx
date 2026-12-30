@@ -9,15 +9,19 @@ const Home = () => {
   const [hasMore, setHasMore] = useState(true);
 
   useEffect(() => {
-    const loadNews = async () => {
-      const articles = await fetchNews(page);
-      if (articles.length === 0) {
-        setHasMore(false);
-      } else {
-        setNews((prevNews) => [...prevNews, ...articles]);
-      }
+    let ignore = false; // prevents duplicate appends (e.g. React StrictMode)
+    fetchNews(page)
+      .then((articles) => {
+        if (ignore) return;
+        if (articles.length === 0) setHasMore(false);
+        else setNews((prevNews) => [...prevNews, ...articles]);
+      })
+      .catch(() => {
+        if (!ignore) setHasMore(false);
+      });
+    return () => {
+      ignore = true;
     };
-    loadNews();
   }, [page]);
 
   const fetchMoreData = () => {

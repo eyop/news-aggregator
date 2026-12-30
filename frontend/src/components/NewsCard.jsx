@@ -2,7 +2,7 @@ const NewsCard = ({ article }) => {
   return (
     <div className="bg-white border border-gray-200 p-4 rounded-lg shadow-sm transition-transform duration-300 hover:scale-105">
       <img
-        src={article.urlToImage || "https://via.placeholder.com/600x400"}
+        src={article.urlToImage || "/logo512.png"}
         alt={article.title}
         className="w-full h-48 object-cover rounded-md mb-4"
       />
